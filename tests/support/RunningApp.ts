@@ -1,6 +1,7 @@
 import { cp, mkdir, rm } from 'node:fs/promises'
 import { delimiter, join } from 'node:path'
 import type { Server, Subprocess } from 'bun'
+import YckrCommand from '../../scripts/YckrCommand'
 
 export default class RunningApp {
   private static readonly ROOT = join(import.meta.dir, '../..')
@@ -38,7 +39,7 @@ export default class RunningApp {
   }
 
   private async run(options: string[], ready: string): Promise<void> {
-    const process = Bun.spawn(['yckr', ...options], { cwd: this.folder, env: RunningApp.environment(), stdin: 'ignore', stdout: 'ignore', stderr: 'pipe' })
+    const process = Bun.spawn(YckrCommand.of(options), { cwd: this.folder, env: RunningApp.environment(), stdin: 'ignore', stdout: 'ignore', stderr: 'pipe' })
     this.processes.push(process)
     await RunningApp.waitFor(process, ready)
   }

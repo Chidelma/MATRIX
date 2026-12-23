@@ -6,8 +6,8 @@
   "license": "MIT",
   "scripts": {
     "duvay": "bun scripts/duvay.mjs",
-    "start": "yckr --kw --k serve .",
-    "test": "yckr --kw test . && yckr --k test . --coverage && bun test tests/http",
+    "start": "bun scripts/yckr.ts --kw --k serve .",
+    "test": "bun scripts/yckr.ts --kw test . && bun scripts/yckr.ts --k test . --coverage && bun test tests/http",
     "test:browser": "playwright test"
   },
   "devDependencies": {

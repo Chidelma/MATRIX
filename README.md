@@ -12,7 +12,16 @@ It began as a programming exercise. Today it is also a small example of an app o
 You need:
 
 - [Bun](https://bun.sh/) 1.4 or newer, and Node.js
-- `yckr`, the launcher of [KWYCKR](https://github.com/d31ma/KWYCKR) and [KYCKR](https://github.com/d31ma/KYCKR), on your `PATH`. This project uses builds from their `develop` branches, because there is no release with these features yet. The README files of both projects say how to build them.
+- Three programs, built from the `develop` branch of their projects, because there is no release with these features yet:
+  - `yckr`, the launcher, from [YCKR](https://github.com/d31ma/YCKR): `cargo build --release --locked -p yckr --bin yckr`
+  - `kwyckr` from [KWYCKR](https://github.com/d31ma/KWYCKR): `cargo build --release --locked -p kwyckr-cli`
+  - `kyckr` from [KYCKR](https://github.com/d31ma/KYCKR): `cargo build --release --locked -p kyckr-cli --bin kyckr --features shipped`
+
+Put `yckr` on your `PATH`. Tell the scripts of this project where the other two files are:
+
+```bash
+export KWYCKR_PATH=/path/to/kwyckr KYCKR_PATH=/path/to/kyckr
+```
 
 ```bash
 bun install
@@ -92,6 +101,7 @@ bun run test:browser
 | `client/` | the page, its components and its service |
 | `tests/` | tests that use the running app |
 | `vendor/duvay/`, `ui/` | the DuVay source and the copied `w-alert` component |
+| `scripts/yckr.ts` | calls `yckr` with your local builds |
 | `scripts/duvay.mjs` | builds the DuVay files in `client/shared/assets/duvay` (`bun run duvay`) |
 
 ## Contribute
