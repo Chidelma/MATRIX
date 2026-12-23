@@ -1,7 +1,18 @@
 {
   "name": "matrix",
-  "version": "0.0.3",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "duvay": "bun scripts/duvay.mjs",
+    "start": "yckr --kw --k serve .",
+    "test": "yckr --kw test . && yckr --k test . --coverage && bun test tests/http",
+    "test:browser": "playwright test"
+  },
   "devDependencies": {
-    "@types/bun": "1.1.13"
+    "@playwright/test": "1.59.1",
+    "@types/bun": "1.4.3",
+    "typescript": "6.0.3"
   }
 }

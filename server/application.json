@@ -1,0 +1,7 @@
+{
+  "server": { "host": "127.0.0.1", "port": 8080, "maxbody": 65536 },
+  "outgoing": { "hosts": ["gist.githubusercontent.com"] },
+  "flights": {
+    "source": "https://gist.githubusercontent.com/bgdavidx/132a9e3b9c70897bc07cfa5ca25747be/raw/8dbbe1db38087fad4a8c8ade48e741d6fad8c872/gistfile1.txt"
+  }
+}
