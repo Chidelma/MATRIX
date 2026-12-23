@@ -2,7 +2,7 @@
 
 Thank you for your help.
 
-1. Open an issue first when the change is large.
+1. Ask first when the change is large: open an issue. If the repository has no **Issues** tab, open a small draft pull request that describes your idea.
 2. Start a branch from `develop`.
 3. Write a test for your change.
 4. Run `bun run test`. Run `bun run test:browser` when you change the page.
